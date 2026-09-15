@@ -1,15 +1,10 @@
 <?php
+require_once __DIR__ . '/config.php';
 session_start();
 header('Content-Type: application/json');
 
 // Database connection
- $conn = new mysqli('localhost', 'root', '', 'bloodbridge_db');
-
-// Check connection
-if ($conn->connect_error) {
-    echo json_encode(['success' => false, 'message' => 'Database connection failed']);
-    exit;
-}
+$conn = getDB();
 
 // Get email from query parameter
  $email = trim($_GET['email']);

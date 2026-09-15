@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', function() {
             checkNotificationsBtn.textContent = 'Checking...';
             checkNotificationsBtn.disabled = true;
             
-            fetch('/bloodbridge/php/get_notifications.php', {
+            fetch('php/get_notifications.php', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     function showNotificationDetails(notificationId) {
         // Fetch notification details
-        fetch('/bloodbridge/php/get_notification_details.php', {
+        fetch('php/get_notification_details.php', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/x-www-form-urlencoded',
@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
         
-        fetch('/bloodbridge/php/respond_to_notification.php', {
+        fetch('php/respond_to_notification.php', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/x-www-form-urlencoded',

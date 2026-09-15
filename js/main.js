@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 console.log('User not logged in');
                 showNotification('Please login to register as a donor.', 'error');
                 setTimeout(() => {
-                    window.location.href = '/bloodbridge/login.html';
+                    window.location.href = '/login.html';
                 }, 2000);
                 return;
             }
@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 console.log('User not logged in');
                 showNotification('Please login to request blood.', 'error');
                 setTimeout(() => {
-                    window.location.href = '/bloodbridge/login.html';
+                    window.location.href = '/login.html';
                 }, 2000);
                 return;
             }
@@ -143,7 +143,7 @@ document.addEventListener('DOMContentLoaded', function() {
             submitBtn.textContent = 'Processing...';
             submitBtn.disabled = true;
 
-            fetch('/bloodbridge/php/donor_registration.php', {
+            fetch('php/donor_registration.php', {
                 method: 'POST',
                 body: formData
             })
@@ -216,7 +216,7 @@ document.addEventListener('DOMContentLoaded', function() {
             submitBtn.textContent = 'Processing...';
             submitBtn.disabled = true;
 
-            fetch('/bloodbridge/php/request_blood_advanced.php', {
+            fetch('php/request_blood_advanced.php', {
                 method: 'POST',
                 body: formData
             })
@@ -280,7 +280,7 @@ document.addEventListener('DOMContentLoaded', function() {
             submitBtn.textContent = 'Sending...';
             submitBtn.disabled = true;
 
-            fetch('/bloodbridge/php/contact.php', {
+            fetch('php/contact.php', {
                 method: 'POST',
                 body: formData
             })

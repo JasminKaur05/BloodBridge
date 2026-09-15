@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/config.php';
 // Start session first (before any output)
 session_start();
 
@@ -11,13 +12,7 @@ ini_set('error_log', 'C:/xampp/php/logs/php_error_log');
 header('Content-Type: application/json');
 
 // Database connection
- $conn = new mysqli('localhost', 'root', '', 'bloodbridge_db');
-
-// Check connection
-if ($conn->connect_error) {
-    echo json_encode(['success' => false, 'message' => 'Database connection failed']);
-    exit;
-}
+$conn = getDB();
 
 // Get form data
  $full_name = trim($_POST['full_name']);

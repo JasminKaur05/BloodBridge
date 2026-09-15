@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register - BloodBridge</title>
+    <title>Login - BloodBridge</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        .register-container {
+        .login-container {
             max-width: 500px;
             margin: 50px auto;
             padding: 30px;
@@ -15,15 +15,15 @@
             border-radius: 10px;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
         }
-        .register-header {
+        .login-header {
             text-align: center;
             margin-bottom: 30px;
         }
-        .register-header img {
+        .login-header img {
             height: 60px;
             margin-bottom: 15px;
         }
-        .register-header h1 {
+        .login-header h1 {
             color: #D62828;
         }
         .form-group {
@@ -42,7 +42,7 @@
             border-radius: 5px;
             font-size: 1rem;
         }
-        .btn-register {
+        .btn-login {
             width: 100%;
             padding: 12px;
             background-color: #D62828;
@@ -54,18 +54,18 @@
             cursor: pointer;
             transition: background-color 0.3s ease;
         }
-        .btn-register:hover {
+        .btn-login:hover {
             background-color: #B71C1C;
         }
-        .login-link {
+        .register-link {
             text-align: center;
             margin-top: 20px;
         }
-        .login-link a {
+        .register-link a {
             color: #D62828;
             text-decoration: none;
         }
-        .login-link a:hover {
+        .register-link a:hover {
             text-decoration: underline;
         }
         .notification {
@@ -88,35 +88,27 @@
     </style>
 </head>
 <body>
-    <div class="register-container">
-        <div class="register-header">
+    <div class="login-container">
+        <div class="login-header">
             <img src="https://z-cdn-media.chatglm.cn/files/4b1001a3-e1ee-4145-b54f-a95d560e950d_pasted_image_1759676418101.png?auth_key=1791212796-ab6ad212a18e43cb952d122c2f6bc90d-0-902394f1f55b379d8f204ac57729c0db" alt="BloodBridge Logo">
-            <h1>Create an Account</h1>
-            <p>Join BloodBridge and start saving lives</p>
+            <h1>Login to BloodBridge</h1>
+            <p>Welcome back! Please login to your account</p>
         </div>
 
-        <form id="register-form">
+        <form id="login-form">
             <div class="form-group">
-                <label for="full_name">Full Name</label>
-                <input type="text" id="full_name" name="full_name" required>
-            </div>
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
+                <label for="username">Username or Email</label>
+                <input type="text" id="username" name="username" required>
             </div>
             <div class="form-group">
                 <label for="password">Password</label>
                 <input type="password" id="password" name="password" required>
             </div>
-            <div class="form-group">
-                <label for="confirm_password">Confirm Password</label>
-                <input type="password" id="confirm_password" name="confirm_password" required>
-            </div>
-            <button type="submit" class="btn-register">Register</button>
+            <button type="submit" class="btn-login">Login</button>
         </form>
 
-        <div class="login-link">
-            <p>Already have an account? <a href="/bloodbridge/login.html">Login</a></p>
+        <div class="register-link">
+            <p>Don't have an account? <a href="/register.html">Register</a></p>
         </div>
     </div>
 
@@ -126,6 +118,6 @@
     </div>
 
     <script src="js/common.js"></script>
-    <script src="js/register.js"></script>
+    <script src="js/login.js"></script>
 </body>
 </html>

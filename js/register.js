@@ -1,25 +1,34 @@
-// login.js - Login page specific functionality
+// register.js - Registration page specific functionality
 
 document.addEventListener('DOMContentLoaded', function() {
-    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
     
-    if (!loginForm) {
-        console.error('Login form not found');
+    if (!registerForm) {
+        console.error('Register form not found');
         return;
     }
 
-    loginForm.addEventListener('submit', function(e) {
+    registerForm.addEventListener('submit', function(e) {
         e.preventDefault();
 
-        const formData = new FormData(loginForm);
-        const submitBtn = loginForm.querySelector('.btn-login');
+        // Validate passwords match
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirm_password').value;
+        
+        if (password !== confirmPassword) {
+            showNotification('Passwords do not match.', 'error');
+            return;
+        }
+
+        const formData = new FormData(registerForm);
+        const submitBtn = registerForm.querySelector('.btn-register');
         const originalText = submitBtn.textContent;
 
         // Show loading state
         submitBtn.textContent = 'Processing...';
         submitBtn.disabled = true;
 
-        fetch('/bloodbridge/php/login_user.php', {
+        fetch('php/register_user.php', {
             method: 'POST',
             body: formData
         })
@@ -35,10 +44,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 localStorage.setItem('user', JSON.stringify(data.user));
                 
                 showNotification(data.message);
+                registerForm.reset();
                 
-                // Redirect to home page after successful login
+                // Redirect to login page after successful registration
                 setTimeout(() => {
-                    window.location.href = '/bloodbridge/index.html';
+                    window.location.href = '/login.html';
                 }, 2000);
             } else {
                 showNotification(data.message, 'error');

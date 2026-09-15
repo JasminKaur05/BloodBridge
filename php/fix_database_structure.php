@@ -1,11 +1,8 @@
 <?php
+require_once __DIR__ . '/config.php';
 header('Content-Type: text/plain');
 
- $conn = new mysqli('localhost', 'root', '', 'bloodbridge_db');
-
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
+$conn = getDB();
 
 echo "=== Database Connection: OK ===\n\n";
 

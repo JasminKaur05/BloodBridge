@@ -1,14 +1,11 @@
 <?php
+require_once __DIR__ . '/config.php';
 // Create a file named check_database.php in your php directory
 // File path: C:\xampp\htdocs\bloodbridge\php\check_database.php
 
 header('Content-Type: text/plain');
 
- $conn = new mysqli('localhost', 'root', '', 'bloodbridge_db');
-
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
+$conn = getDB();
 
 echo "=== Database Connection: OK ===\n\n";
 

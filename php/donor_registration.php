@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/config.php';
 // Ensure no whitespace or output before this point
 ob_start();
 
@@ -15,18 +16,7 @@ ini_set('error_log', 'C:/xampp/php/logs/php_error_log');
 header('Content-Type: application/json');
 
 // Database connection
-try {
-    $conn = new mysqli('localhost', 'root', '', 'bloodbridge_db');
-    
-    // Check connection
-    if ($conn->connect_error) {
-        throw new Exception('Database connection failed: ' . $conn->connect_error);
-    }
-} catch (Exception $e) {
-    $errorMsg = $e->getMessage();
-    echo json_encode(['success' => false, 'message' => $errorMsg]);
-    exit;
-}
+$conn = getDB();
 
 // Check if form data is set
  $requiredFields = ['name', 'age', 'gender', 'blood_group', 'phone', 'email', 'address'];
